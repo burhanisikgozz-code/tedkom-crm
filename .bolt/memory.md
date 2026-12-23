@@ -2,24 +2,26 @@
 
 ## Product intent & audience
 
-- User wants to download/import a GitHub project into the workspace (Turkish-speaking user).
-- Workspace currently contains a small Python project (`main.py`, `requirements.txt`, `render.yaml`), suggesting a Python service likely deployed on Render.
+- User (Turkish-speaking) is working on **TEDKOM CRM**, a small FastAPI (Python) app already in the workspace — a simple CRM with add-customer and add-quote forms.
+- App currently stores data in memory only; data is lost on page reload or Render restart.
+- Deploy target is Render (`render.yaml` present).
+- No GitHub import needed — the project is already in the workspace.
 
 ## Brand personality & voice
 
-- Assistant communicates in Turkish (matching the user's language).
+- Communicate in Turkish, matching the user's language.
 
 ## Visual design & UX direction
 
-- None inferred yet.
+- Assistant proposed modernizing the UI with customer/quote list views, delete and edit actions — not yet confirmed or built.
 
 ## Decisions, constraints & rationale
 
-- GitHub repo URL is required before cloning/downloading; assistant asked for it rather than guessing.
-- Flagged potential file overwrites when importing into the non-empty workspace; awaiting user confirmation on handling conflicts.
+- Confirmed with user ("doğru") that the workspace project is the intended one; skipped repo download.
+- In-memory storage is a known limitation; assistant recommended Supabase for persistence as the next logical step (proposal pending user decision).
 
 ## Open questions & assumptions
 
-- Which GitHub repo does the user want, and what is its URL?
-- Is the existing Python/Render project the same as the GitHub project, or separate?
-- Should existing workspace files be overwritten or preserved during import?
+- Will the user approve the Supabase integration + UI modernization plan, or do they want something else?
+- Assumption: Supabase is the preferred persistence option (not yet confirmed by user).
+- Data model beyond customers/quotes may need clarification once persistence work starts.
